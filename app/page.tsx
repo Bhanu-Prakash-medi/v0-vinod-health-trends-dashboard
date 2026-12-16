@@ -82,7 +82,7 @@ interface BeneficiaryError {
 
 // The Health Risk Score API accepts at most 15 requestIds per call.
 const MAX_HEALTH_SCORE_REQUEST_IDS = 15
-const PROCESSING_POLL_INTERVAL_MS = 30_000
+const PROCESSING_POLL_INTERVAL_MS = 10_000
 
 // Only reports with this contract type feed the Health Risk Score. The summary
 // and trends deliberately ignore contract type and use every available report.
@@ -170,7 +170,7 @@ export default function HealthDashboard() {
   // Per beneficiary: requestId -> report-details outcome. Lets a post-upload
   // reload call report-details only for requestIds with no response yet.
   const reportResultsRef = useRef<Map<string, Map<string, ApiHealthReport | "not_found">>>(new Map())
-  // Per beneficiary: pending 30s re-poll while any report is still "Processing".
+  // Per beneficiary: pending 10s re-poll while any report is still "Processing".
   const processingPollTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map())
   const loadBeneficiaryReportRef = useRef<
     ((beneficiary: Beneficiary, token: string, options?: { silent?: boolean }) => Promise<void>) | null
