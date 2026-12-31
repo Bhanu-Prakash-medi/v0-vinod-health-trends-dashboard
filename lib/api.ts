@@ -251,10 +251,6 @@ export async function updateBmi(
   return data as BmiResponse
 }
 
-// Testing-only fallback used when no `redirect` cookie is present. The real
-// cookie token always takes precedence. Remove before shipping to production.
-const DEBUG_TOKEN = "ee780621689d432395263d39979151e5"
-
 export function getAccessTokenFromCookie(): string | null {
   if (typeof document === "undefined") {
     return null
@@ -268,7 +264,7 @@ export function getAccessTokenFromCookie(): string | null {
   }
   }
   
-  return DEBUG_TOKEN
+  return null
   }
 
 export function getPmEntityIdFromCookie(): string {
