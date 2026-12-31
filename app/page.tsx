@@ -34,7 +34,8 @@ import AllTrendsPage from "@/components/all-trends-page"
 import HealthConsentModal from "@/components/health-consent-modal"
 import HealthScoreSection from "@/components/health-score-section"
 import FeatureComingSoon from "@/components/feature-coming-soon"
-import { checkAppAccess } from "@/lib/health-trends-access-allowlist"
+// TCS allowlist gate temporarily disabled (see setAppAccessAllowed(true) in the load effect).
+// import { checkAppAccess } from "@/lib/health-trends-access-allowlist"
 import EmptyState from "@/components/empty-state"
 import AppTopBar from "@/components/app-top-bar"
 import {
@@ -879,9 +880,13 @@ export default function HealthDashboard() {
         // other orgs resolve to `true` immediately. Awaiting here keeps the
         // loading skeleton up (instead of flashing the app or "coming soon")
         // until the decision is known.
-        const allowed = await checkAppAccess(pmEntityId, token)
-        if (!isMounted) return
-        setAppAccessAllowed(allowed)
+        // TCS allowlist gate temporarily disabled: every pmEntityId and every
+        // user gets full access with no allowlist/n8n call. To re-enable,
+        // restore the three lines below and remove `setAppAccessAllowed(true)`.
+        // const allowed = await checkAppAccess(pmEntityId, token)
+        // if (!isMounted) return
+        // setAppAccessAllowed(allowed)
+        setAppAccessAllowed(true)
 
         setIsBeneficiariesLoading(false)
 
